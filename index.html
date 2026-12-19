@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>شاشة البيت</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Reem+Kufi:wght@400;600&display=swap">
 <style>
 /*
   شاشة تلفاز 16:9 بمشهد ليلي واحد.
@@ -148,6 +148,91 @@ body {
 #fill { height: 100%; width: 0; background: #d1ab62; }
 #status { direction: ltr; font-size: 3vh; color: #8ea3a6; white-space: nowrap; min-width: 9em; text-align: left; }
 #status.msg { direction: rtl; }
+
+/* ---------- قصار السور ---------- */
+.hide { display: none !important; }
+#qs {
+  position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+  background: rgba(6, 16, 20, 0.9);
+  padding: 4vh 4vw; box-sizing: border-box;
+  display: -webkit-flex; display: flex;
+  -webkit-flex-direction: column; flex-direction: column;
+  text-shadow: 0 0.2vh 1vh rgba(0,0,0,0.8);
+}
+.qs-head {
+  display: -webkit-flex; display: flex;
+  -webkit-justify-content: space-between; justify-content: space-between;
+  -webkit-align-items: center; align-items: center;
+}
+.qs-title { font-size: 5.4vh; color: #d1ab62; font-weight: 600; }
+#qsList, #qsRead {
+  -webkit-flex: 1 1 auto; flex: 1 1 auto;
+  display: -webkit-flex; display: flex;
+  -webkit-flex-direction: column; flex-direction: column;
+}
+#qsGrid {
+  -webkit-flex: 1 1 auto; flex: 1 1 auto;
+  display: -webkit-flex; display: flex;
+  -webkit-flex-wrap: wrap; flex-wrap: wrap;
+  -webkit-align-content: center; align-content: center;
+  margin: 2vh -0.6vw 0;
+}
+.qsItem {
+  width: 14.8%; margin: 1.2vh 0.6vw !important;
+  padding: 2.4vh 0 2.8vh !important;
+  font-size: 4.2vh !important; text-align: center;
+  border-radius: 1.6vh !important;
+}
+.qs-note { font-size: 2.3vh; color: #8ea3a6; text-align: center; margin-top: 1vh; }
+#qsBody {
+  -webkit-flex: 1 1 auto; flex: 1 1 auto;
+  display: -webkit-flex; display: flex;
+  -webkit-flex-direction: column; flex-direction: column;
+  -webkit-justify-content: center; justify-content: center;
+  -webkit-align-items: center; align-items: center;
+  text-align: center;
+}
+.qtext { font-family: "Amiri Quran", "Amiri", "Scheherazade New", "Traditional Arabic", serif; word-spacing: normal; }
+#qsBasmala { font-size: 5.2vh; color: #8ea3a6; margin-bottom: 3vh; -webkit-transition: color 0.4s; transition: color 0.4s; }
+#qsBasmala.on { color: #d1ab62; }
+#qsAyah { font-size: 10vh; line-height: 1.9; color: #ece6d6; max-width: 88vw; -webkit-transition: opacity 0.3s; transition: opacity 0.3s; }
+#qsAyah.dim { opacity: 0.35; }
+#qsAyah.mid { font-size: 8vh; }
+#qsAyah.long { font-size: 6.4vh; }
+#qsNum { margin-top: 3vh; font-size: 3.2vh; color: #8ea3a6; }
+#qsDots { margin-top: 1.4vh; direction: rtl; }
+#qsDots i { display: inline-block; width: 1.3vh; height: 1.3vh; border-radius: 1vh; background: #2a4750; margin: 0 0.5vh; }
+#qsDots i.done { background: #8ea3a6; }
+#qsDots i.now { background: #d1ab62; }
+#qsRound { font-size: 3.6vh; color: #ece6d6; }
+#qsRound b { color: #d1ab62; margin: 0 0.25em; }
+#qsCtl {
+  display: -webkit-flex; display: flex;
+  -webkit-justify-content: center; justify-content: center;
+  -webkit-align-items: center; align-items: center;
+  -webkit-flex-wrap: wrap; flex-wrap: wrap;
+}
+#qsCtl .s { margin: 0.8vh 0.6vw; }
+#qsCount { font-size: 3.6vh; color: #ece6d6; margin: 0 0.6vw; white-space: nowrap; }
+#qsCount b { color: #d1ab62; }
+.s.round { padding: 1vh 1.6vw 1.4vh; }
+#qsMsg { font-size: 3vh; color: #d1ab62; text-align: center; min-height: 4vh; margin-bottom: 1vh; }
+#qsClock { direction: ltr; }
+#qsAyah .an {
+  display: inline-block; font-family: "Reem Kufi", Tahoma, sans-serif;
+  font-size: 0.42em; line-height: 1; vertical-align: middle;
+  color: #d1ab62; border: 0.12em solid #d1ab62; border-radius: 50%;
+  min-width: 1.5em; padding: 0.22em 0.1em 0.3em; text-align: center; margin-right: 0.2em;
+}
+#qsCtl .s { font-size: 3.1vh; padding: 0.9vh 1.5vw 1.2vh; margin: 0.6vh 0.4vw; }
+#qsCount { font-size: 3.1vh; }
+body.qs-open #stage { visibility: hidden; }
+/* شريط التلاوة الرئيسي: أحجام أصغر ليتسع للأزرار الأربعة */
+#player .s { font-size: 3.1vh; padding: 0.9vh 1.6vw 1.2vh; margin-left: 0.7vw; }
+#reciter { font-size: 2.6vh; margin-left: 1vw; }
+#track { min-width: 3vw; }
+#status { min-width: 6.5em; font-size: 2.6vh; }
+
 </style>
 </head>
 <body>
@@ -180,12 +265,49 @@ body {
     <button class="s" id="s0" type="button"><span class="i">&#9654;</span> سورة البقرة</button>
     <button class="s" id="s1" type="button"><span class="i">&#9654;</span> سورة يوسف</button>
     <button class="s" id="s2" type="button"><span class="i">&#9654;</span> سورة الكهف</button>
+    <button class="s" id="qsOpen" type="button">قصار السور</button>
     <div id="track"><div id="fill"></div></div>
     <div id="status"></div>
   </div>
 
 </div>
+
+<div id="qs" class="hide">
+  <div id="qsList">
+    <div class="qs-head">
+      <div class="qs-title">قصار السور</div>
+      <button class="s" id="qsClose" type="button">&#10005; إغلاق</button>
+    </div>
+    <div id="qsGrid"></div>
+    <div class="qs-note">نص المصحف من مشروع تنزيل tanzil.net · التلاوة من everyayah.com</div>
+  </div>
+  <div id="qsRead" class="hide">
+    <div class="qs-head">
+      <div class="qs-title" id="qsName"></div>
+      <button class="s" id="qsClock" type="button"></button>
+      <div id="qsRound"></div>
+    </div>
+    <div id="qsBody">
+      <div id="qsBasmala" class="qtext"></div>
+      <div id="qsAyah" class="qtext"></div>
+      <div id="qsNum"></div>
+      <div id="qsDots"></div>
+    </div>
+    <div id="qsMsg"></div>
+    <div id="qsCtl">
+      <button class="s" id="qsPlay" type="button"></button>
+      <button class="s" id="qsRestart" type="button">&#10226; من البداية</button>
+      <button class="s round" id="qsMinus" type="button">&minus;</button>
+      <div id="qsCount"></div>
+      <button class="s round" id="qsPlus" type="button">+</button>
+      <button class="s" id="qsAyRep" type="button"></button>
+      <button class="s" id="qsReciter" type="button"></button>
+      <button class="s" id="qsBack" type="button">السور</button>
+    </div>
+  </div>
+</div>
 <audio id="audio" preload="none"></audio>
+<audio id="qsAudio" preload="auto"></audio>
 <audio id="adhan" preload="none"></audio>
 
 <script>
@@ -511,15 +633,40 @@ audio.addEventListener('error', function () {
   paint();
 });
 
-/* أسهم الريموت: يمين/يسار للتنقل بين السور، OK للتشغيل والإيقاف */
+/* أسهم الريموت: تنقل بين الأزرار في الاتجاه المضغوط، OK للضغط، زر الرجوع يغلق قصار السور */
+function navButtons() {
+  var root = qsIsOpen() ? $('qs') : $('stage');
+  var all = root.getElementsByTagName('button'), out = [], i, r;
+  for (i = 0; i < all.length; i++) {
+    r = all[i].getBoundingClientRect();
+    if (r.width > 0 && r.height > 0) { out.push({ el: all[i], r: r }); }
+  }
+  return out;
+}
+function navMove(k) {
+  var list = navButtons(), cur = null, i, best = null, bestD = 1e9;
+  for (i = 0; i < list.length; i++) { if (list[i].el === document.activeElement) { cur = list[i]; } }
+  if (!cur) { if (list.length) { list[0].el.focus(); } return; }
+  var cx = cur.r.left + cur.r.width / 2, cy = cur.r.top + cur.r.height / 2;
+  for (i = 0; i < list.length; i++) {
+    var o = list[i]; if (o === cur) { continue; }
+    var ox = o.r.left + o.r.width / 2, oy = o.r.top + o.r.height / 2, dx = ox - cx, dy = oy - cy, main, side;
+    if (k === 37) { if (dx >= -2) { continue; } main = -dx; side = Math.abs(dy); }
+    else if (k === 39) { if (dx <= 2) { continue; } main = dx; side = Math.abs(dy); }
+    else if (k === 38) { if (dy >= -2) { continue; } main = -dy; side = Math.abs(dx); }
+    else { if (dy <= 2) { continue; } main = dy; side = Math.abs(dx); }
+    var d = main + side * 2.5;
+    if (d < bestD) { bestD = d; best = o; }
+  }
+  if (best) { best.el.focus(); }
+}
 document.addEventListener('keydown', function (e) {
-  var k = e.keyCode, f = -1, i;
-  if (k !== 37 && k !== 39) { return; }
-  for (i = 0; i < 3; i++) { if (document.activeElement === $('s' + i)) { f = i; } }
-  if (f < 0) { f = current >= 0 ? current : 0; }
-  else { f = (f + (k === 37 ? 1 : 2)) % 3; }   /* الواجهة من اليمين لليسار */
-  $('s' + f).focus();
-  e.preventDefault();
+  var k = e.keyCode;
+  if (k >= 37 && k <= 40) { navMove(k); e.preventDefault(); return; }
+  if ((k === 461 || k === 27 || k === 8) && qsIsOpen()) {
+    if ($('qsRead').className.indexOf('hide') < 0) { qsBackToList(); } else { qsClose(); }
+    e.preventDefault();
+  }
 });
 
 /* تجهيز السورة الأخيرة دون تشغيل تلقائي */
@@ -531,6 +678,161 @@ document.addEventListener('keydown', function (e) {
   try { $('s' + i).focus(); } catch (e) {}
 })();
 
+
+
+/* ---------- قصار السور ----------
+   نص المصحف: Tanzil Quran Text (Uthmani), Copyright (C) 2007-2021 Tanzil Project,
+   CC BY 3.0, منقول حرفياً دون تغيير: https://tanzil.net
+   التلاوة آية آية من everyayah.com (المصحف المعلم). */
+var QS = [{"n": 1, "name": "الفاتحة", "a": ["بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ", "ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "مَٰلِكِ يَوْمِ ٱلدِّينِ", "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ", "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ", "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ"]}, {"n": 114, "name": "الناس", "a": ["قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ", "مَلِكِ ٱلنَّاسِ", "إِلَٰهِ ٱلنَّاسِ", "مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ", "ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ", "مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ"]}, {"n": 113, "name": "الفلق", "a": ["قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ", "مِن شَرِّ مَا خَلَقَ", "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ", "وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ", "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ"]}, {"n": 112, "name": "الإخلاص", "a": ["قُلْ هُوَ ٱللَّهُ أَحَدٌ", "ٱللَّهُ ٱلصَّمَدُ", "لَمْ يَلِدْ وَلَمْ يُولَدْ", "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ"]}, {"n": 111, "name": "المسد", "a": ["تَبَّتْ يَدَآ أَبِى لَهَبٍ وَتَبَّ", "مَآ أَغْنَىٰ عَنْهُ مَالُهُۥ وَمَا كَسَبَ", "سَيَصْلَىٰ نَارًا ذَاتَ لَهَبٍ", "وَٱمْرَأَتُهُۥ حَمَّالَةَ ٱلْحَطَبِ", "فِى جِيدِهَا حَبْلٌ مِّن مَّسَدٍۭ"]}, {"n": 110, "name": "النصر", "a": ["إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ", "وَرَأَيْتَ ٱلنَّاسَ يَدْخُلُونَ فِى دِينِ ٱللَّهِ أَفْوَاجًا", "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ إِنَّهُۥ كَانَ تَوَّابًۢا"]}, {"n": 109, "name": "الكافرون", "a": ["قُلْ يَٰٓأَيُّهَا ٱلْكَٰفِرُونَ", "لَآ أَعْبُدُ مَا تَعْبُدُونَ", "وَلَآ أَنتُمْ عَٰبِدُونَ مَآ أَعْبُدُ", "وَلَآ أَنَا۠ عَابِدٌ مَّا عَبَدتُّمْ", "وَلَآ أَنتُمْ عَٰبِدُونَ مَآ أَعْبُدُ", "لَكُمْ دِينُكُمْ وَلِىَ دِينِ"]}, {"n": 108, "name": "الكوثر", "a": ["إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ", "فَصَلِّ لِرَبِّكَ وَٱنْحَرْ", "إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ"]}, {"n": 107, "name": "الماعون", "a": ["أَرَءَيْتَ ٱلَّذِى يُكَذِّبُ بِٱلدِّينِ", "فَذَٰلِكَ ٱلَّذِى يَدُعُّ ٱلْيَتِيمَ", "وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلْمِسْكِينِ", "فَوَيْلٌ لِّلْمُصَلِّينَ", "ٱلَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ", "ٱلَّذِينَ هُمْ يُرَآءُونَ", "وَيَمْنَعُونَ ٱلْمَاعُونَ"]}, {"n": 106, "name": "قريش", "a": ["لِإِيلَٰفِ قُرَيْشٍ", "إِۦلَٰفِهِمْ رِحْلَةَ ٱلشِّتَآءِ وَٱلصَّيْفِ", "فَلْيَعْبُدُوا۟ رَبَّ هَٰذَا ٱلْبَيْتِ", "ٱلَّذِىٓ أَطْعَمَهُم مِّن جُوعٍ وَءَامَنَهُم مِّنْ خَوْفٍۭ"]}, {"n": 105, "name": "الفيل", "a": ["أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَٰبِ ٱلْفِيلِ", "أَلَمْ يَجْعَلْ كَيْدَهُمْ فِى تَضْلِيلٍ", "وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ", "تَرْمِيهِم بِحِجَارَةٍ مِّن سِجِّيلٍ", "فَجَعَلَهُمْ كَعَصْفٍ مَّأْكُولٍۭ"]}, {"n": 104, "name": "الهمزة", "a": ["وَيْلٌ لِّكُلِّ هُمَزَةٍ لُّمَزَةٍ", "ٱلَّذِى جَمَعَ مَالًا وَعَدَّدَهُۥ", "يَحْسَبُ أَنَّ مَالَهُۥٓ أَخْلَدَهُۥ", "كَلَّا لَيُنۢبَذَنَّ فِى ٱلْحُطَمَةِ", "وَمَآ أَدْرَىٰكَ مَا ٱلْحُطَمَةُ", "نَارُ ٱللَّهِ ٱلْمُوقَدَةُ", "ٱلَّتِى تَطَّلِعُ عَلَى ٱلْأَفْـِٔدَةِ", "إِنَّهَا عَلَيْهِم مُّؤْصَدَةٌ", "فِى عَمَدٍ مُّمَدَّدَةٍۭ"]}, {"n": 103, "name": "العصر", "a": ["وَٱلْعَصْرِ", "إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ", "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ"]}, {"n": 102, "name": "التكاثر", "a": ["أَلْهَىٰكُمُ ٱلتَّكَاثُرُ", "حَتَّىٰ زُرْتُمُ ٱلْمَقَابِرَ", "كَلَّا سَوْفَ تَعْلَمُونَ", "ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ", "كَلَّا لَوْ تَعْلَمُونَ عِلْمَ ٱلْيَقِينِ", "لَتَرَوُنَّ ٱلْجَحِيمَ", "ثُمَّ لَتَرَوُنَّهَا عَيْنَ ٱلْيَقِينِ", "ثُمَّ لَتُسْـَٔلُنَّ يَوْمَئِذٍ عَنِ ٱلنَّعِيمِ"]}, {"n": 101, "name": "القارعة", "a": ["ٱلْقَارِعَةُ", "مَا ٱلْقَارِعَةُ", "وَمَآ أَدْرَىٰكَ مَا ٱلْقَارِعَةُ", "يَوْمَ يَكُونُ ٱلنَّاسُ كَٱلْفَرَاشِ ٱلْمَبْثُوثِ", "وَتَكُونُ ٱلْجِبَالُ كَٱلْعِهْنِ ٱلْمَنفُوشِ", "فَأَمَّا مَن ثَقُلَتْ مَوَٰزِينُهُۥ", "فَهُوَ فِى عِيشَةٍ رَّاضِيَةٍ", "وَأَمَّا مَنْ خَفَّتْ مَوَٰزِينُهُۥ", "فَأُمُّهُۥ هَاوِيَةٌ", "وَمَآ أَدْرَىٰكَ مَا هِيَهْ", "نَارٌ حَامِيَةٌۢ"]}, {"n": 100, "name": "العاديات", "a": ["وَٱلْعَٰدِيَٰتِ ضَبْحًا", "فَٱلْمُورِيَٰتِ قَدْحًا", "فَٱلْمُغِيرَٰتِ صُبْحًا", "فَأَثَرْنَ بِهِۦ نَقْعًا", "فَوَسَطْنَ بِهِۦ جَمْعًا", "إِنَّ ٱلْإِنسَٰنَ لِرَبِّهِۦ لَكَنُودٌ", "وَإِنَّهُۥ عَلَىٰ ذَٰلِكَ لَشَهِيدٌ", "وَإِنَّهُۥ لِحُبِّ ٱلْخَيْرِ لَشَدِيدٌ", "أَفَلَا يَعْلَمُ إِذَا بُعْثِرَ مَا فِى ٱلْقُبُورِ", "وَحُصِّلَ مَا فِى ٱلصُّدُورِ", "إِنَّ رَبَّهُم بِهِمْ يَوْمَئِذٍ لَّخَبِيرٌۢ"]}, {"n": 99, "name": "الزلزلة", "a": ["إِذَا زُلْزِلَتِ ٱلْأَرْضُ زِلْزَالَهَا", "وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا", "وَقَالَ ٱلْإِنسَٰنُ مَا لَهَا", "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا", "بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا", "يَوْمَئِذٍ يَصْدُرُ ٱلنَّاسُ أَشْتَاتًا لِّيُرَوْا۟ أَعْمَٰلَهُمْ", "فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُۥ", "وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُۥ"]}, {"n": 98, "name": "البينة", "a": ["لَمْ يَكُنِ ٱلَّذِينَ كَفَرُوا۟ مِنْ أَهْلِ ٱلْكِتَٰبِ وَٱلْمُشْرِكِينَ مُنفَكِّينَ حَتَّىٰ تَأْتِيَهُمُ ٱلْبَيِّنَةُ", "رَسُولٌ مِّنَ ٱللَّهِ يَتْلُوا۟ صُحُفًا مُّطَهَّرَةً", "فِيهَا كُتُبٌ قَيِّمَةٌ", "وَمَا تَفَرَّقَ ٱلَّذِينَ أُوتُوا۟ ٱلْكِتَٰبَ إِلَّا مِنۢ بَعْدِ مَا جَآءَتْهُمُ ٱلْبَيِّنَةُ", "وَمَآ أُمِرُوٓا۟ إِلَّا لِيَعْبُدُوا۟ ٱللَّهَ مُخْلِصِينَ لَهُ ٱلدِّينَ حُنَفَآءَ وَيُقِيمُوا۟ ٱلصَّلَوٰةَ وَيُؤْتُوا۟ ٱلزَّكَوٰةَ وَذَٰلِكَ دِينُ ٱلْقَيِّمَةِ", "إِنَّ ٱلَّذِينَ كَفَرُوا۟ مِنْ أَهْلِ ٱلْكِتَٰبِ وَٱلْمُشْرِكِينَ فِى نَارِ جَهَنَّمَ خَٰلِدِينَ فِيهَآ أُو۟لَٰٓئِكَ هُمْ شَرُّ ٱلْبَرِيَّةِ", "إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ أُو۟لَٰٓئِكَ هُمْ خَيْرُ ٱلْبَرِيَّةِ", "جَزَآؤُهُمْ عِندَ رَبِّهِمْ جَنَّٰتُ عَدْنٍ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَٰرُ خَٰلِدِينَ فِيهَآ أَبَدًا رَّضِىَ ٱللَّهُ عَنْهُمْ وَرَضُوا۟ عَنْهُ ذَٰلِكَ لِمَنْ خَشِىَ رَبَّهُۥ"]}, {"n": 97, "name": "القدر", "a": ["إِنَّآ أَنزَلْنَٰهُ فِى لَيْلَةِ ٱلْقَدْرِ", "وَمَآ أَدْرَىٰكَ مَا لَيْلَةُ ٱلْقَدْرِ", "لَيْلَةُ ٱلْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ", "تَنَزَّلُ ٱلْمَلَٰٓئِكَةُ وَٱلرُّوحُ فِيهَا بِإِذْنِ رَبِّهِم مِّن كُلِّ أَمْرٍ", "سَلَٰمٌ هِىَ حَتَّىٰ مَطْلَعِ ٱلْفَجْرِ"]}, {"n": 96, "name": "العلق", "a": ["ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ", "خَلَقَ ٱلْإِنسَٰنَ مِنْ عَلَقٍ", "ٱقْرَأْ وَرَبُّكَ ٱلْأَكْرَمُ", "ٱلَّذِى عَلَّمَ بِٱلْقَلَمِ", "عَلَّمَ ٱلْإِنسَٰنَ مَا لَمْ يَعْلَمْ", "كَلَّآ إِنَّ ٱلْإِنسَٰنَ لَيَطْغَىٰٓ", "أَن رَّءَاهُ ٱسْتَغْنَىٰٓ", "إِنَّ إِلَىٰ رَبِّكَ ٱلرُّجْعَىٰٓ", "أَرَءَيْتَ ٱلَّذِى يَنْهَىٰ", "عَبْدًا إِذَا صَلَّىٰٓ", "أَرَءَيْتَ إِن كَانَ عَلَى ٱلْهُدَىٰٓ", "أَوْ أَمَرَ بِٱلتَّقْوَىٰٓ", "أَرَءَيْتَ إِن كَذَّبَ وَتَوَلَّىٰٓ", "أَلَمْ يَعْلَم بِأَنَّ ٱللَّهَ يَرَىٰ", "كَلَّا لَئِن لَّمْ يَنتَهِ لَنَسْفَعًۢا بِٱلنَّاصِيَةِ", "نَاصِيَةٍ كَٰذِبَةٍ خَاطِئَةٍ", "فَلْيَدْعُ نَادِيَهُۥ", "سَنَدْعُ ٱلزَّبَانِيَةَ", "كَلَّا لَا تُطِعْهُ وَٱسْجُدْ وَٱقْتَرِب"]}, {"n": 95, "name": "التين", "a": ["وَٱلتِّينِ وَٱلزَّيْتُونِ", "وَطُورِ سِينِينَ", "وَهَٰذَا ٱلْبَلَدِ ٱلْأَمِينِ", "لَقَدْ خَلَقْنَا ٱلْإِنسَٰنَ فِىٓ أَحْسَنِ تَقْوِيمٍ", "ثُمَّ رَدَدْنَٰهُ أَسْفَلَ سَٰفِلِينَ", "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ فَلَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍ", "فَمَا يُكَذِّبُكَ بَعْدُ بِٱلدِّينِ", "أَلَيْسَ ٱللَّهُ بِأَحْكَمِ ٱلْحَٰكِمِينَ"]}, {"n": 94, "name": "الشرح", "a": ["أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ", "وَوَضَعْنَا عَنكَ وِزْرَكَ", "ٱلَّذِىٓ أَنقَضَ ظَهْرَكَ", "وَرَفَعْنَا لَكَ ذِكْرَكَ", "فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا", "إِنَّ مَعَ ٱلْعُسْرِ يُسْرًا", "فَإِذَا فَرَغْتَ فَٱنصَبْ", "وَإِلَىٰ رَبِّكَ فَٱرْغَب"]}, {"n": 93, "name": "الضحى", "a": ["وَٱلضُّحَىٰ", "وَٱلَّيْلِ إِذَا سَجَىٰ", "مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ", "وَلَلْـَٔاخِرَةُ خَيْرٌ لَّكَ مِنَ ٱلْأُولَىٰ", "وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰٓ", "أَلَمْ يَجِدْكَ يَتِيمًا فَـَٔاوَىٰ", "وَوَجَدَكَ ضَآلًّا فَهَدَىٰ", "وَوَجَدَكَ عَآئِلًا فَأَغْنَىٰ", "فَأَمَّا ٱلْيَتِيمَ فَلَا تَقْهَرْ", "وَأَمَّا ٱلسَّآئِلَ فَلَا تَنْهَرْ", "وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ"]}];
+var QS_BASMALA = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
+var QS_RECITERS = [
+  { id: 'Husary_Muallim_128kbps', name: 'الحصري' },
+  { id: 'Minshawy_Teacher_128kbps', name: 'المنشاوي' }
+];
+var QS_COUNTS = [1, 2, 3, 5, 7, 10, 0];   /* 0 = بلا حد */
+var qsAudio = $('qsAudio');
+var qsPre = new Audio();
+var qs = { s: -1, seq: [], pos: 0, round: 1, ended: false, httpTried: false };
+var qsRec = parseInt(load('qsRec'), 10); if (!(qsRec >= 0 && qsRec < QS_RECITERS.length)) { qsRec = 0; }
+var qsCountIdx = parseInt(load('qsCount'), 10); if (!(qsCountIdx >= 0 && qsCountIdx < QS_COUNTS.length)) { qsCountIdx = 2; }
+var qsAyRep = load('qsAyRep') === '3' ? 3 : 1;
+var resumeQs = false;
+
+function pad3(n) { return (n < 10 ? '00' : n < 100 ? '0' : '') + n; }
+function qsUrl(sn, an) { return 'https://everyayah.com/data/' + QS_RECITERS[qsRec].id + '/' + pad3(sn) + pad3(an) + '.mp3'; }
+function qsIsOpen() { return $('qs').className.indexOf('hide') < 0; }
+function qsPlaying() { return !qsAudio.paused; }
+
+(function () {
+  var h = '', i;
+  for (i = 0; i < QS.length; i++) {
+    h += '<button class="s qsItem" type="button" data-i="' + i + '">' + QS[i].name + '</button>';
+  }
+  $('qsGrid').innerHTML = h;
+  var b = $('qsGrid').getElementsByTagName('button');
+  for (i = 0; i < b.length; i++) {
+    b[i].onclick = function () { qsChoose(parseInt(this.getAttribute('data-i'), 10)); };
+  }
+})();
+
+function qsBuildSeq() {
+  var S = QS[qs.s], seq = [], i, r;
+  if (S.n !== 1) { seq.push({ a: -1, url: qsUrl(1, 1) }); }   /* البسملة */
+  for (i = 0; i < S.a.length; i++) {
+    for (r = 1; r <= qsAyRep; r++) { seq.push({ a: i, r: r, url: qsUrl(S.n, i + 1) }); }
+  }
+  qs.seq = seq;
+}
+function qsPaintCount() {
+  var c = QS_COUNTS[qsCountIdx];
+  $('qsCount').innerHTML = 'التكرار <b>' + (c ? c : '&infin;') + '</b>';
+  var t = c ? ' من <b>' + c + '</b>' : '';
+  $('qsRound').innerHTML = qs.s >= 0 ? 'المرة <b>' + qs.round + '</b>' + t : '';
+  $('qsAyRep').innerHTML = 'تكرار الآية: ' + (qsAyRep === 3 ? '3 مرات' : 'مرة');
+  $('qsReciter').innerHTML = 'القارئ: ' + QS_RECITERS[qsRec].name;
+}
+function qsPaintPlay() {
+  $('qsPlay').innerHTML = qsPlaying() ? '&#10073;&#10073; إيقاف مؤقت' : (qs.ended ? '&#9654; أعد التشغيل' : '&#9654; تشغيل');
+  $('qsPlay').className = 's' + (qsPlaying() ? ' on' : '');
+}
+function qsShow() {
+  var S = QS[qs.s], it = qs.seq[qs.pos] || qs.seq[0], ai = it.a < 0 ? 0 : it.a, txt = S.a[ai], i, d = '';
+  $('qsName').innerHTML = 'سورة ' + S.name;
+  $('qsBasmala').innerHTML = S.n === 1 ? '' : QS_BASMALA;
+  $('qsBasmala').className = 'qtext' + (it.a < 0 && qsPlaying() ? ' on' : '');
+  $('qsAyah').innerHTML = txt + ' <span class="an">' + (ai + 1) + '</span>';
+  $('qsAyah').className = 'qtext' + (txt.length > 90 ? ' long' : txt.length > 45 ? ' mid' : '') + (it.a < 0 ? ' dim' : '');
+  $('qsNum').innerHTML = 'الآية ' + (ai + 1) + ' من ' + S.a.length + (qsAyRep > 1 && it.a >= 0 ? ' · التكرار ' + it.r + ' من ' + qsAyRep : '');
+  for (i = 0; i < S.a.length; i++) { d += '<i class="' + (i < ai ? 'done' : i === ai && it.a >= 0 ? 'now' : '') + '"></i>'; }
+  $('qsDots').innerHTML = d;
+  qsPaintCount(); qsPaintPlay();
+}
+function qsLoadPos() {
+  var it = qs.seq[qs.pos];
+  qs.httpTried = false;
+  qsAudio.src = it.url;
+  var nx = qs.seq[qs.pos + 1];
+  if (nx) { try { qsPre.preload = 'auto'; qsPre.src = nx.url; } catch (e) {} }
+}
+function qsPlay() {
+  if (!audio.paused) { audio.pause(); }
+  var p;
+  try { p = qsAudio.play(); } catch (e) { p = null; }
+  if (p && p['catch']) { p['catch'](function () { qsPaintPlay(); }); }
+  $('qsMsg').innerHTML = '';
+}
+function qsStartFrom(pos, round) {
+  qs.pos = pos; qs.round = round; qs.ended = false;
+  qsLoadPos(); qsShow(); qsPlay();
+}
+function qsChoose(i) {
+  qs.s = i; qs.round = 1; qs.ended = false;
+  qsBuildSeq();
+  $('qsList').className = 'hide'; $('qsRead').className = '';
+  qsStartFrom(0, 1);
+  try { $('qsPlay').focus(); } catch (e) {}
+}
+function qsNext() {
+  if (qs.pos + 1 < qs.seq.length) { qs.pos++; qsLoadPos(); qsShow(); qsPlay(); return; }
+  var c = QS_COUNTS[qsCountIdx];
+  if (!c || qs.round < c) { qsStartFrom(0, qs.round + 1); return; }   /* يعيد السورة نفسها من البداية */
+  qs.ended = true; qs.pos = 0; qsLoadPos(); qsShow();
+  $('qsMsg').innerHTML = 'أحسنت! انتهى التكرار';
+}
+function qsStop() { try { qsAudio.pause(); } catch (e) {} }
+function qsOpen() {
+  $('qs').className = ''; $('qsRead').className = 'hide'; $('qsList').className = '';
+  document.body.className = 'qs-open';
+  qsStop();
+  try { $('qsGrid').getElementsByTagName('button')[0].focus(); } catch (e) {}
+}
+function qsClose() {
+  qsStop(); $('qs').className = 'hide'; document.body.className = '';
+  try { $('qsOpen').focus(); } catch (e) {}
+}
+function qsBackToList() {
+  qsStop(); $('qsRead').className = 'hide'; $('qsList').className = '';
+  try { $('qsGrid').getElementsByTagName('button')[qs.s].focus(); } catch (e) {}
+}
+
+qsAudio.addEventListener('ended', qsNext);
+qsAudio.addEventListener('play', function () { if (!audio.paused) { audio.pause(); } qsShow(); keepAwake(); });
+qsAudio.addEventListener('pause', function () { qsShow(); keepAwake(); });
+qsAudio.addEventListener('error', function () {
+  if (qs.s < 0 || !qsAudio.getAttribute('src')) { return; }
+  if (!qs.httpTried && qsAudio.src.indexOf('https://') === 0) {
+    qs.httpTried = true; qsAudio.src = qsAudio.src.replace('https://', 'http://'); qsPlay(); return;
+  }
+  $('qsMsg').innerHTML = 'تعذّر تحميل التلاوة، تحقق من الإنترنت ثم اضغط تشغيل';
+  qsPaintPlay();
+});
+audio.addEventListener('play', function () { if (qsPlaying()) { qsStop(); } });
+
+$('qsOpen').onclick = qsOpen;
+$('qsClose').onclick = qsClose;
+$('qsBack').onclick = qsBackToList;
+$('qsPlay').onclick = function () {
+  if (qsPlaying()) { qsStop(); return; }
+  if (qs.ended) { qsStartFrom(0, 1); return; }
+  qsPlay();
+};
+$('qsRestart').onclick = function () { qsStartFrom(0, 1); };
+$('qsMinus').onclick = function () { if (qsCountIdx > 0) { qsCountIdx--; store('qsCount', qsCountIdx); qsPaintCount(); } };
+$('qsPlus').onclick = function () { if (qsCountIdx < QS_COUNTS.length - 1) { qsCountIdx++; store('qsCount', qsCountIdx); qsPaintCount(); } };
+$('qsAyRep').onclick = function () {
+  var cur = qs.seq[qs.pos], ai = cur ? cur.a : -1;
+  qsAyRep = qsAyRep === 3 ? 1 : 3; store('qsAyRep', qsAyRep);
+  qsBuildSeq();
+  var i, np = 0;
+  for (i = 0; i < qs.seq.length; i++) { if (qs.seq[i].a === ai) { np = i; break; } }
+  var was = qsPlaying(); qs.pos = np; qsLoadPos(); qsShow(); if (was) { qsPlay(); }
+};
+$('qsReciter').onclick = function () {
+  qsRec = (qsRec + 1) % QS_RECITERS.length; store('qsRec', qsRec);
+  var was = qsPlaying(); qsBuildSeq(); qsLoadPos(); qsShow(); if (was) { qsPlay(); }
+};
+qsPaintCount();
 
 /* ---------- الأذان ---------- */
 var adhan = $('adhan');
@@ -557,6 +859,7 @@ function adhanTry() {
 function adhanDone() {
   if (previewTimer) { clearTimeout(previewTimer); previewTimer = null; }
   if (resumeQuran) { resumeQuran = false; play(); }
+  if (resumeQs) { resumeQs = false; qsPlay(); }
   keepAwake();
 }
 function stopAdhan() {
@@ -566,6 +869,7 @@ function stopAdhan() {
 function startAdhan(list, label) {
   adhanList = list; adhanIdx = 0;
   if (!audio.paused) { resumeQuran = true; audio.pause(); }
+  if (qsPlaying()) { resumeQs = true; qsStop(); }
   paintAdhan(label);
   adhanTry();
 }
@@ -596,7 +900,7 @@ keep.src = 'data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAA
 keep.style.cssText = 'position:fixed;left:0;bottom:0;width:8px;height:8px;opacity:0.02;pointer-events:none;';
 document.body.appendChild(keep);
 function keepAwake() {
-  if (!audio.paused || !adhan.paused) { try { keep.pause(); } catch (e) {} return; }
+  if (!audio.paused || !adhan.paused || qsPlaying()) { try { keep.pause(); } catch (e) {} return; }
   if (!keep.paused) { return; }
   try { var p = keep.play(); if (p && p['catch']) { p['catch'](function () {}); } } catch (e) {}
 }
@@ -632,6 +936,15 @@ function showBg() {
 }
 showBg();
 setInterval(showBg, 5 * 60 * 1000);
+
+function qsClockTick() {
+  if (!qsIsOpen()) { return; }
+  var n = new Date();
+  $('qsClock').innerHTML = !adhan.paused ? $('adhanBtn').innerHTML : two(n.getHours()) + ':' + two(n.getMinutes());
+}
+$('qsClock').onclick = function () { if (!adhan.paused) { stopAdhan(); } };
+setInterval(qsClockTick, 1000);
+$('qsOpen').addEventListener('click', qsClockTick);
 
 tick();
 setInterval(tick, 1000);
