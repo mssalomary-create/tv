@@ -692,8 +692,7 @@ var QS_RECITERS = [
 ];
 var QS_COUNTS = [1, 2, 3, 5, 7, 10, 0];   /* 0 = بلا حد */
 var qsAudio = $('qsAudio');
-var qsPre = new Audio();
-var qs = { s: -1, seq: [], pos: 0, round: 1, ended: false, httpTried: false };
+var qs = { s: -1, seq: [], pos: 0, round: 1, ended: false, httpTried: false, run: false, dog: null };
 var qsRec = parseInt(load('qsRec'), 10); if (!(qsRec >= 0 && qsRec < QS_RECITERS.length)) { qsRec = 0; }
 var qsCountIdx = parseInt(load('qsCount'), 10); if (!(qsCountIdx >= 0 && qsCountIdx < QS_COUNTS.length)) { qsCountIdx = 2; }
 var qsAyRep = load('qsAyRep') === '3' ? 3 : 1;
@@ -752,15 +751,29 @@ function qsLoadPos() {
   var it = qs.seq[qs.pos];
   qs.httpTried = false;
   qsAudio.src = it.url;
-  var nx = qs.seq[qs.pos + 1];
-  if (nx) { try { qsPre.preload = 'auto'; qsPre.src = nx.url; } catch (e) {} }
+  try { qsAudio.load(); } catch (e) {}
 }
 function qsPlay() {
   if (!audio.paused) { audio.pause(); }
+  qs.run = true;                       /* جلسة تلاوة جارية: لا يُشغَّل فيديو منع شاشة التوقف بين الآيات */
+  try { keep.pause(); } catch (e) {}
   var p;
   try { p = qsAudio.play(); } catch (e) { p = null; }
-  if (p && p['catch']) { p['catch'](function () { qsPaintPlay(); }); }
+  if (p && p['catch']) {
+    p['catch'](function (err) {
+      if (err && err.name === 'NotAllowedError') {
+        qs.run = false; $('qsMsg').innerHTML = 'اضغط تشغيل للمتابعة';
+      }
+      qsPaintPlay();
+    });
+  }
   $('qsMsg').innerHTML = '';
+  /* احتياط للتلفزيونات القديمة: إن لم تبدأ الآية خلال 4 ثوانٍ نعيد المحاولة مرة */
+  if (qs.dog) { clearTimeout(qs.dog); }
+  qs.dog = setTimeout(function () {
+    qs.dog = null;
+    if (qs.run && qsAudio.paused && adhan.paused) { try { qsAudio.load(); qsAudio.play(); } catch (e) {} }
+  }, 4000);
 }
 function qsStartFrom(pos, round) {
   qs.pos = pos; qs.round = round; qs.ended = false;
@@ -777,10 +790,10 @@ function qsNext() {
   if (qs.pos + 1 < qs.seq.length) { qs.pos++; qsLoadPos(); qsShow(); qsPlay(); return; }
   var c = QS_COUNTS[qsCountIdx];
   if (!c || qs.round < c) { qsStartFrom(0, qs.round + 1); return; }   /* يعيد السورة نفسها من البداية */
-  qs.ended = true; qs.pos = 0; qsLoadPos(); qsShow();
+  qs.ended = true; qs.run = false; qs.pos = 0; qsLoadPos(); qsShow();
   $('qsMsg').innerHTML = 'أحسنت! انتهى التكرار';
 }
-function qsStop() { try { qsAudio.pause(); } catch (e) {} }
+function qsStop() { qs.run = false; if (qs.dog) { clearTimeout(qs.dog); qs.dog = null; } try { qsAudio.pause(); } catch (e) {} }
 function qsOpen() {
   $('qs').className = ''; $('qsRead').className = 'hide'; $('qsList').className = '';
   document.body.className = 'qs-open';
@@ -804,6 +817,7 @@ qsAudio.addEventListener('error', function () {
   if (!qs.httpTried && qsAudio.src.indexOf('https://') === 0) {
     qs.httpTried = true; qsAudio.src = qsAudio.src.replace('https://', 'http://'); qsPlay(); return;
   }
+  qs.run = false;
   $('qsMsg').innerHTML = 'تعذّر تحميل التلاوة، تحقق من الإنترنت ثم اضغط تشغيل';
   qsPaintPlay();
 });
@@ -813,7 +827,7 @@ $('qsOpen').onclick = qsOpen;
 $('qsClose').onclick = qsClose;
 $('qsBack').onclick = qsBackToList;
 $('qsPlay').onclick = function () {
-  if (qsPlaying()) { qsStop(); return; }
+  if (qsPlaying() || qs.run) { qsStop(); qsPaintPlay(); return; }
   if (qs.ended) { qsStartFrom(0, 1); return; }
   qsPlay();
 };
@@ -900,7 +914,7 @@ keep.src = 'data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAA
 keep.style.cssText = 'position:fixed;left:0;bottom:0;width:8px;height:8px;opacity:0.02;pointer-events:none;';
 document.body.appendChild(keep);
 function keepAwake() {
-  if (!audio.paused || !adhan.paused || qsPlaying()) { try { keep.pause(); } catch (e) {} return; }
+  if (!audio.paused || !adhan.paused || qsPlaying() || qs.run) { try { keep.pause(); } catch (e) {} return; }
   if (!keep.paused) { return; }
   try { var p = keep.play(); if (p && p['catch']) { p['catch'](function () {}); } } catch (e) {}
 }
