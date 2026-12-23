@@ -904,29 +904,11 @@ $('adhanBtn').onclick = function () {
 };
 paintAdhan();
 
-/* ---------- خلفية الفيديو ومنع شاشة التوقف ----------
-   شاشة توقف LG لا تظهر أثناء تشغيل فيديو بملء الشاشة، فالخلفية فيديو (bg.mp4) يملأ الشاشة
-   ويتنقل بين صور الحرم. يتوقف مؤقتاً أثناء التلاوة والأذان حتى لا يزاحم الصوت،
-   وإن تعذّر تحميله تبقى الصور المتبدلة تحته كما هي. */
-var keep = document.createElement('video');
-keep.muted = true; keep.loop = true;
-keep.setAttribute('muted', ''); keep.setAttribute('loop', ''); keep.setAttribute('playsinline', '');
-keep.setAttribute('preload', 'auto');
-keep.src = 'bg.mp4';
-keep.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;pointer-events:none;background:transparent;';
-document.body.insertBefore(keep, $('shade'));
-keep.addEventListener('error', function () { try { keep.style.display = 'none'; } catch (e) {} });
-function keepAwake() {
-  if (!audio.paused || !adhan.paused || qsPlaying() || qs.run) { try { keep.pause(); } catch (e) {} return; }
-  if (!keep.paused) { return; }
-  try { var p = keep.play(); if (p && p['catch']) { p['catch'](function () {}); } } catch (e) {}
-}
-keep.addEventListener('ended', function () { try { keep.currentTime = 0; } catch (e) {} keepAwake(); });
-audio.addEventListener('play', keepAwake);
-audio.addEventListener('pause', keepAwake);
-document.addEventListener('click', keepAwake);
-setInterval(keepAwake, 10000);
-keepAwake();
+/* ---------- شاشة التوقف ----------
+   شاشة توقف LG لا يمكن منعها من صفحة في المتصفح، فلا فيديو هنا.
+   keepAwake باقية فارغة لأن أجزاء الصفحة تستدعيها. */
+var keep = { pause: function () {}, play: function () {}, paused: true };
+function keepAwake() {}
 /* المتصفحات الحديثة (اللابتوب): قفل إبقاء الشاشة مضاءة */
 function wake() {
   try { if (navigator.wakeLock && document.visibilityState === 'visible') { navigator.wakeLock.request('screen')['catch'](function () {}); } } catch (e) {}
